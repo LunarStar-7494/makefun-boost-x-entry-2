@@ -23,4 +23,5 @@ for (const url of data.posts) {
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "posts.json"), JSON.stringify({ posts: data.posts }, null, 2) + "\n");
-console.log(`Validated ${data.posts.length} posts`);
+const ids = data.posts.map((u) => u.split("/").pop());
+console.log(`Validated ${data.posts.length} posts: ${ids.join(", ")}`);
